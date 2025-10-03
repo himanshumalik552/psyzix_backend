@@ -4,14 +4,14 @@ import { User } from '../../user/entities/user.entity';
 
 @Entity({ name: 'user_roles' })
 export class UserRole {
-    @PrimaryGeneratedColumn('uuid')
-    id: string;
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
 
-    @JoinColumn({ name: "role_id" })
-    @ManyToOne(() => Role, u => u.userRoles)
-    role: Role;
+  @JoinColumn({ name: 'role_id' })
+  @ManyToOne(() => Role, (u) => u.userRoles)
+  role: Role;
 
-    @JoinColumn({ name: "user_id" })
-    @ManyToOne(() => User, u => u.userRoles)
-    user: User;
+  @JoinColumn({ name: 'user_id' })
+  @ManyToOne(() => User, (u) => u.userRoles)
+  user: User;
 }

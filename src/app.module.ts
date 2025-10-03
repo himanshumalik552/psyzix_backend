@@ -11,15 +11,15 @@ import { UserRoleModule } from './user-roles/user-role.module';
 import { UsersModule } from './user/user.module';
 
 @Module({
-    imports: [
-        AuthModule,
-        LookupModule,
-        ConfigModule.forRoot({ load: [typeOrmOptions] }),
-        TypeOrmModule.forRoot(typeOrmOptions()),
-        UsersModule,
-        UserRoleModule,
-    ],
-    controllers: [AppController],
-    providers: [AppService],
+  imports: [
+    AuthModule,
+    LookupModule,
+    ConfigModule.forRoot({ load: [typeOrmOptions] }),
+    TypeOrmModule.forRoot(typeOrmOptions()),
+    UsersModule,
+    UserRoleModule,
+  ],
+  controllers: [AppController],
+  providers: [AppService],
 })
-export class AppModule { }
+export class AppModule {}

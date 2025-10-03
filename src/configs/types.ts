@@ -1,4 +1,4 @@
 export enum RiverWorkType {
-    AntiErosion = 'Anti-erosion',
-    Embankment = 'Embankment',
+  AntiErosion = 'Anti-erosion',
+  Embankment = 'Embankment',
 }

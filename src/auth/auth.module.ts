@@ -11,16 +11,22 @@ import { JwtStrategy } from './configs/jwt.strategy';
 import { LocalStrategy } from './configs/local.strategy';
 
 @Module({
-    imports: [
-        PassportModule.register({ defaultStrategy: 'jwt' }),
-        JwtModule.register({
-            secret: jwtConstants.secret,
-            signOptions: { expiresIn: '28800s' },
-        }),
-        //UsersModule,
-    ],
-    providers: [AuthService, LocalStrategy, JwtStrategy, PasswordHashService, UserInfoService],
-    exports: [AuthService],
-    controllers: [AuthController]
+  imports: [
+    PassportModule.register({ defaultStrategy: 'jwt' }),
+    JwtModule.register({
+      secret: jwtConstants.secret,
+      signOptions: { expiresIn: '28800s' },
+    }),
+    //UsersModule,
+  ],
+  providers: [
+    AuthService,
+    LocalStrategy,
+    JwtStrategy,
+    PasswordHashService,
+    UserInfoService,
+  ],
+  exports: [AuthService],
+  controllers: [AuthController],
 })
-export class AuthModule { }
+export class AuthModule {}

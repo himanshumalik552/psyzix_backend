@@ -6,22 +6,21 @@ import { Payload } from '../../configs/authconfiguration';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-    constructor() {
-        super({
-            jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-            ignoreExpiration: false,
-            secretOrKey: jwtConstants.secret,
-        });
-    }
+  constructor() {
+    super({
+      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+      ignoreExpiration: false,
+      secretOrKey: jwtConstants.secret,
+    });
+  }
 
-    async validate(payload: any) {
+  async validate(payload: any) {
+    const payloadFromToken: Payload = {
+      id: payload.id,
+      exp: payload.exp,
+      roles: payload.roles,
+    };
 
-        const payloadFromToken: Payload = {
-            id: payload.id,
-            exp: payload.exp,
-            roles: payload.roles,
-        }
-
-        return payloadFromToken;
-    }
+    return payloadFromToken;
+  }
 }

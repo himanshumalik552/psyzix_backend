@@ -4,19 +4,18 @@ import { User } from '../../user/entities/user.entity';
 
 @Entity()
 export class Status {
-    @PrimaryGeneratedColumn('uuid')
-    id: string;
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
 
-    @Column()
-    description: string;
+  @Column()
+  description: string;
 
-    @Column()
-    key: string;
+  @Column()
+  key: string;
 
-    @Column({ nullable: true })
-    remarks: string;
+  @Column({ nullable: true })
+  remarks: string;
 
-    @OneToMany(() => User, e => e.status)
-    Users: User[];
-
+  @OneToMany(() => User, (e) => e.status)
+  Users: User[];
 }
